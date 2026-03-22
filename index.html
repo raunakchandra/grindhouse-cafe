@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grindhouse Café — Brewed for the Bold</title>
+
+  <!-- Google Fonts: Playfair Display (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — Design Tokens
+    ============================================================ */
+    :root {
+      --color-espresso: #2C1503;
+      --color-roast: #5C2E00;
+      --color-amber: #C97828;
+      --color-caramel: #D4952A;
+      --color-latte: #E8C48A;
+      --color-cream: #F7EDD8;
+      --color-oat: #FBF5EA;
+      --color-white: #FEFCF8;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-italic: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 28px;
+      --radius-xl: 40px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 4px 24px rgba(44, 21, 3, 0.10);
+      --shadow-lift: 0 12px 40px rgba(44, 21, 3, 0.18);
+      --shadow-hover: 0 20px 56px rgba(92, 46, 0, 0.22);
+
+      --transition-fast: 0.2s ease;
+      --transition-med: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+      --max-width: 1200px;
+      --section-pad: clamp(60px, 8vw, 100px) clamp(16px, 5vw, 48px);
+    }
+
+    /* ============================================================
+       ACCESSIBILITY UTILITY
+    ============================================================ */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-oat);
+      color: var(--color-espresso);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ============================================================
+       UTILITY CLASSES
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 5vw, 48px);
+    }
+
+    .section-label {
+      font-family: var(--font-italic);
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      color: var(--color-amber);
+      font-style: italic;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 700;
+      color: var(--color-espresso);
+      line-height: 1.2;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition-med);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--color-roast);
+      color: var(--color-cream);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-espresso);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(92, 46, 0, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-roast);
+      border: 1.5px solid var(--color-roast);
+    }
+
+    .btn-outline:hover {
+      background: var(--color-roast);
+      color: var(--color-cream);
+      transform: translateY(-2px);
+    }
+
+    .btn-amber {
+      background: var(--color-amber);
+      color: #fff;
+    }
+
+    .btn-amber:hover {
+      background: var(--color-caramel);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201, 120, 40, 0.35);
+    }
+
+    /* ============================================================
+       NOISE TEXTURE OVERLAY — adds tactile grain
+    ============================================================ */
+    .noise::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* ============================================================
+       NAVBAR — Floating pill-box design, no hamburger
+    ============================================================ */
+
+    /* Outer bar: transparent band that holds the pill centered */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 14px clamp(16px, 4vw, 40px);
+      transition: padding var(--transition-med);
+    }
+
+    .navbar.scrolled {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    /* The pill box itself */
+    .navbar__pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(12px, 2vw, 24px);
+      max-width: var(--max-width);
+      margin-inline: auto;
+      background: rgba(251, 245, 234, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 149, 42, 0.22);
+      border-radius: var(--radius-pill);
+      padding: 10px 10px 10px 22px;
+      box-shadow: 0 4px 24px rgba(44, 21, 3, 0.08), 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+      transition: background var(--transition-med), box-shadow var(--transition-med);
+    }
+
+    .navbar.scrolled .navbar__pill {
+      background: rgba(251, 245, 234, 0.97);
+      box-shadow: 0 8px 32px rgba(44, 21, 3, 0.13), 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+    }
+
+    /* Logo */
+    .navbar__logo {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--color-espresso);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .navbar__logo-icon {
+      /* Replace with SVG coffee cup icon */
+      width: 28px;
+      height: 28px;
+      background: var(--color-roast);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .navbar__logo-icon span {
+      font-size: 15px;
+    }
+
+    /* Links row — wraps naturally on narrow screens */
+    .navbar__nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(4px, 1.5vw, 6px);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .navbar__nav a {
+      font-size: clamp(0.78rem, 1.2vw, 0.88rem);
+      font-weight: 500;
+      color: var(--color-roast);
+      padding: 7px clamp(10px, 1.5vw, 16px);
+      border-radius: var(--radius-pill);
+      transition: background var(--transition-fast), color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .navbar__nav a:hover {
+      background: var(--color-cream);
+      color: var(--color-espresso);
+    }
+
+    .navbar__nav a.active {
+      background: var(--color-espresso);
+      color: var(--color-latte);
+    }
+
+    /* CTA button — stays right, never wraps */
+    .navbar__cta {
+      flex-shrink: 0;
+    }
+
+    /* ── DESKTOP / TABLET ≥768px — pill fully visible ────────── */
+    @media (max-width: 767px) {
+
+      /* Hide nav links and CTA inside the pill on mobile */
+      .navbar__nav,
+      .navbar__cta {
+        display: none;
+      }
+
+      /* Pill padding tighter on mobile */
+      .navbar__pill {
+        padding: 8px 8px 8px 16px;
+        border-radius: var(--radius-lg);
+      }
+
+      /* Floating navbar sits flush-ish to top on mobile */
+      .navbar {
+        padding: 10px 12px;
+      }
+    }
+
+    /* ── HAMBURGER BUTTON — mobile only ──────────────────────── */
+    .hamburger {
+      display: none;
+      /* hidden by default, shown via media query below */
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      padding: 8px;
+      background: var(--color-cream);
+      border: 1px solid rgba(212, 149, 42, 0.25);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--color-roast);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: center;
+    }
+
+    /* Animate to X when open */
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    @media (max-width: 767px) {
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* ── MOBILE DRAWER ────────────────────────────────────────── */
+    .mobile-drawer {
+      /* Hidden state — slides up from below */
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      /* just below navbar at 1000 */
+      background: rgba(251, 245, 234, 0.98);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(212, 149, 42, 0.18);
+      padding: 80px 20px 24px;
+      /* top pad = clears the pill navbar */
+      transform: translateY(-110%);
+      transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-drawer a {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--color-roast);
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .mobile-drawer a:hover,
+    .mobile-drawer a.active {
+      background: var(--color-cream);
+      color: var(--color-espresso);
+    }
+
+    .mobile-drawer__cta {
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(212, 149, 42, 0.15);
+    }
+
+    /* Backdrop dimmer behind drawer */
+    .drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 998;
+      background: rgba(44, 21, 3, 0.35);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-overlay.open {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    .hero {
+      padding-top: 90px;
+      /* offset for floating pill navbar */
+      min-height: 100vh;
+      /* fallback for older browsers */
+      min-height: 100svh;
+      position: relative;
+      overflow: hidden;
+      background: var(--color-cream);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Image area */
+    .hero__media {
+      position: relative;
+      width: 100%;
+      height: clamp(380px, 55vw, 600px);
+      overflow: hidden;
+      border-bottom-left-radius: var(--radius-xl);
+      border-bottom-right-radius: var(--radius-xl);
+    }
+
+    .hero__bg {
+      /* =====================================================
+         REPLACE: Insert hero background image here.
+         Suggested: high-quality photo of french press/coffee
+         setup on a warm wooden surface.
+         style="background-image: url('your-hero.jpg')"
+      ===================================================== */
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #C97828 0%, #7B3F00 40%, #3D1B00 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.3);
+      font-family: var(--font-body);
+      letter-spacing: 0.1em;
+    }
+
+    .hero__bg-placeholder {
+      position: absolute;
+      inset: 0;
+      background-image: url(https://images.stockcake.com/public/1/0/3/103f12d4-962f-454f-8e7a-3337442069ff_large/coffee-culture-stockcake.jpg);
+      /* ← PASTE YOUR BARISTA IMAGE PATH HERE */
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+
+    /* Decorative coffee-ring circles */
+    .hero__ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero__ring--1 {
+      width: 320px;
+      height: 320px;
+      top: -80px;
+      right: -60px;
+    }
+
+    .hero__ring--2 {
+      width: 180px;
+      height: 180px;
+      bottom: 30px;
+      left: 10%;
+      border-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero__ring--3 {
+      width: 520px;
+      height: 520px;
+      top: 50%;
+      right: -180px;
+      transform: translateY(-50%);
+    }
+
+    /* Coffee image placeholder inside hero */
+    .hero__img-placeholder {
+      /* =====================================================
+         REPLACE: Insert main product/hero image here.
+         Suggested: french press + coffee cup arrangement
+         (PNG with transparent bg works best for overlap)
+      ===================================================== */
+      position: absolute;
+      right: clamp(20px, 8vw, 120px);
+      bottom: 0;
+      width: clamp(200px, 35vw, 420px);
+      height: clamp(240px, 42vw, 500px);
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Navbar overlay gradient */
+    .hero__media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(44, 21, 3, 0.18) 0%, transparent 40%, rgba(44, 21, 3, 0.3) 100%);
+      pointer-events: none;
+    }
+
+    /* Hero content */
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      padding: clamp(28px, 5vw, 52px) clamp(16px, 5vw, 48px);
+      max-width: var(--max-width);
+      margin-inline: auto;
+      width: 100%;
+    }
+
+    /* Floating overlay from hero image */
+    .hero__text-overlay {
+      position: absolute;
+      bottom: clamp(24px, 5vw, 48px);
+      left: clamp(24px, 5vw, 64px);
+      z-index: 10;
+      max-width: clamp(260px, 40vw, 500px);
+    }
+
+    .hero__eyebrow {
+      font-family: var(--font-italic);
+      font-style: italic;
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+      color: var(--color-latte);
+      margin-bottom: 8px;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 800;
+      color: var(--color-white);
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero__title em {
+      font-style: italic;
+      color: var(--color-latte);
+    }
+
+    .hero__cta-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero__cta-group .btn-primary {
+      background: var(--color-amber);
+      color: var(--color-espresso);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .hero__cta-group .btn-primary:hover {
+      background: var(--color-latte);
+    }
+
+    /* Stats pill — sits on cream background below hero image */
+    .hero__stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--color-white);
+      border: 1px solid var(--color-latte);
+      box-shadow: var(--shadow-card);
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      width: fit-content;
+    }
+
+    .hero__stats-avatars {
+      display: flex;
+    }
+
+    .hero__stats-avatars span {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(251, 245, 234, 0.5);
+      background: var(--color-roast);
+      margin-left: -8px;
+      font-size: 0.65rem;
+      color: var(--color-latte);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      /* Replace each span with actual avatar images */
+    }
+
+    .hero__stats-avatars span:first-child {
+      margin-left: 0;
+    }
+
+    .hero__stats-text {
+      font-size: 0.8rem;
+      color: rgba(44, 21, 3, 0.65);
+      line-height: 1.3;
+    }
+
+    .hero__stats-text strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--color-espresso);
+    }
+
+    /* ============================================================
+       FEATURE CARDS (3 highlight strips)
+    ============================================================ */
+    .features {
+      padding: clamp(40px, 6vw, 64px) 0;
+    }
+
+    .features__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--color-espresso);
+      color: var(--color-cream);
+      border-radius: var(--radius-md);
+      padding: clamp(18px, 3vw, 28px) clamp(20px, 3vw, 32px);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: transform var(--transition-med), box-shadow var(--transition-med);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--color-roast) 0%, var(--color-espresso) 100%);
+      opacity: 0;
+      transition: opacity var(--transition-med);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-card__icon {
+      /* Replace with SVG icon */
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .feature-card__content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .feature-card__title {
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--color-white);
+    }
+
+    .feature-card__desc {
+      font-size: clamp(0.78rem, 1.2vw, 0.85rem);
+      color: var(--color-latte);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .features__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    .about {
+      background: var(--color-white);
+      padding: var(--section-pad);
+      border-radius: var(--radius-xl);
+      margin: 0 clamp(12px, 3vw, 32px);
+    }
+
+    .about__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 6vw, 80px);
+      align-items: center;
+      max-width: var(--max-width);
+      margin-inline: auto;
+    }
+
+    /* about__text uses only inherited/utility styles */
+
+    .about__body {
+      font-size: clamp(0.9rem, 1.5vw, 1rem);
+      color: rgba(44, 21, 3, 0.7);
+      line-height: 1.8;
+      margin-top: 16px;
+      max-width: 480px;
+    }
+
+    .about__badges {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .about__badge {
+      padding: 6px 14px;
+      background: var(--color-cream);
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--color-roast);
+      border: 1px solid var(--color-latte);
+    }
+
+    .about__image-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      /* overflow removed here — badge is position:absolute and needs to be visible */
+      aspect-ratio: 4/5;
+    }
+
+    /* Clip the image itself, not the whole wrapper */
+    .about__image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      /* =====================================================
+         REPLACE: Insert barista/café interior image here.
+         Suggested: person making coffee, warm moody lighting.
+         style="background-image: url('your-about.jpg')"
+      ===================================================== */
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #C97828 0%, #5C2E00 60%, #2C1503 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+    }
+
+    .about__image-badge {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-lift);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+    }
+
+    .about__image-badge-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--color-cream);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .about__image-badge-text strong {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-espresso);
+      font-family: var(--font-display);
+    }
+
+    .about__image-badge-text span {
+      font-size: 0.75rem;
+      color: rgba(44, 21, 3, 0.55);
+    }
+
+    @media (max-width: 768px) {
+      .about__inner {
+        grid-template-columns: 1fr;
+      }
+
+      .about__image-wrap {
+        aspect-ratio: 16/9;
+      }
+    }
+
+    /* ============================================================
+       MENU / PRODUCTS SECTION
+    ============================================================ */
+    .menu {
+      padding: var(--section-pad);
+    }
+
+    .menu__header {
+      max-width: var(--max-width);
+      margin-inline: auto;
+      margin-bottom: clamp(32px, 5vw, 52px);
+    }
+
+    /* ── Carousel shared styles ─────────────────────────────── */
+    .carousel-wrapper {
+      position: relative;
+      max-width: var(--max-width);
+      margin-inline: auto;
+    }
+
+    .carousel-track-outer {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .carousel-track.is-dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    /* Arrow buttons */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: background var(--transition-fast), transform var(--transition-fast), opacity var(--transition-fast), box-shadow var(--transition-fast);
+      font-size: 1.1rem;
+    }
+
+    .carousel-btn--prev {
+      left: -56px;
+    }
+
+    .carousel-btn--next {
+      right: -56px;
+    }
+
+    .carousel-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+      transform: translateY(-50%) scale(0.9);
+    }
+
+    .carousel-btn:not(:disabled):hover {
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    /* Dots */
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      transition: width var(--transition-med), opacity var(--transition-med), background var(--transition-med);
+      opacity: 0.35;
+    }
+
+    .carousel-dot.active {
+      width: 24px;
+      opacity: 1;
+    }
+
+    /* On small screens, pull arrows inside */
+    @media (max-width: 1160px) {
+      .carousel-btn--prev {
+        left: -4px;
+      }
+
+      .carousel-btn--next {
+        right: -4px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .carousel-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 0.95rem;
+      }
+
+      .carousel-btn--prev {
+        left: 4px;
+      }
+
+      .carousel-btn--next {
+        right: 4px;
+      }
+    }
+
+    /* ── Menu carousel specifics ─────────────────────────────── */
+    /* Arrow colours for light section */
+    .menu .carousel-btn {
+      background: var(--color-white);
+      color: var(--color-espresso);
+      box-shadow: var(--shadow-card);
+    }
+
+    .menu .carousel-btn:not(:disabled):hover {
+      background: var(--color-espresso);
+      color: var(--color-cream);
+      box-shadow: var(--shadow-lift);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .menu .carousel-dot {
+      background: var(--color-espresso);
+    }
+
+    .menu-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition-med), box-shadow var(--transition-med);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .menu-card__media {
+      position: relative;
+      height: clamp(180px, 22vw, 260px);
+      overflow: hidden;
+    }
+
+    .menu-card__img {
+      /* =====================================================
+         REPLACE: Insert coffee product image for each card.
+         Card 1: Espresso — card 2 & 3: Latte variations
+         Use aspect-fill images, square or portrait ratio.
+         style="background-image: url('espresso.jpg')"
+      ===================================================== */
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #D4952A 0%, #7B3F00 100%);
+      transition: transform var(--transition-slow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+    }
+
+    .menu-card:hover .menu-card__img {
+      transform: scale(1.07);
+    }
+
+    .menu-card__img--2 {
+      background: linear-gradient(160deg, #C97828 0%, #5C2E00 100%);
+    }
+
+    .menu-card__img--3 {
+      background: linear-gradient(160deg, #B86B1A 0%, #3D1B00 100%);
+    }
+
+    /* Floating tag */
+    .menu-card__tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--color-white);
+      color: var(--color-roast);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .menu-card__body {
+      padding: clamp(16px, 2.5vw, 24px);
+    }
+
+    .menu-card__name {
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-weight: 700;
+      color: var(--color-espresso);
+      margin-bottom: 6px;
+    }
+
+    .menu-card__desc {
+      font-size: clamp(0.8rem, 1.2vw, 0.87rem);
+      color: rgba(44, 21, 3, 0.6);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .menu-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-card__price {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-amber);
+    }
+
+    .menu-card__btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--color-espresso);
+      color: var(--color-cream);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .menu-card__btn:hover {
+      background: var(--color-amber);
+      transform: scale(1.1);
+    }
+
+    /* menu cards are sized dynamically by JS carousel */
+
+    /* ============================================================
+       COMMUNITY SECTION
+    ============================================================ */
+    .community {
+      background: var(--color-espresso);
+      padding: var(--section-pad);
+      border-radius: var(--radius-xl);
+      margin: 0 clamp(12px, 3vw, 32px) clamp(32px, 5vw, 60px);
+      position: relative;
+      overflow: hidden;
+      /* background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTM9A4um8shmI_fn7Ne-4-BhIkWsfb1Me_iaw&s);
+      background-size: cover; */
+    }
+
+    /* Decorative bg blur */
+    .community::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 149, 42, 0.15), transparent 70%);
+      top: -100px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    .community__header {
+      max-width: var(--max-width);
+      margin-inline: auto;
+      margin-bottom: clamp(32px, 5vw, 52px);
+    }
+
+    .community__header .section-title {
+      color: var(--color-white);
+    }
+
+    .community__header .section-label {
+      color: var(--color-latte);
+    }
+
+    /* ── Community carousel specifics ───────────────────────── */
+    /* Arrow colours for dark section */
+    .community .carousel-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--color-latte);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .community .carousel-btn:not(:disabled):hover {
+      background: var(--color-amber);
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .community .carousel-dot {
+      background: var(--color-latte);
+    }
+
+    /* Sub-label between the two community carousels */
+    .community__sub-label {
+      max-width: var(--max-width);
+      margin-inline: auto;
+      margin-top: clamp(40px, 5vw, 60px);
+      margin-bottom: clamp(20px, 3vw, 32px);
+    }
+
+    .community__sub-label p {
+      font-family: var(--font-italic);
+      font-style: italic;
+      font-size: clamp(0.85rem, 1.4vw, 1rem);
+      color: var(--color-latte);
+      opacity: 0.75;
+    }
+
+    .event-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: clamp(18px, 2.5vw, 26px);
+      transition: background var(--transition-med), border-color var(--transition-med), transform var(--transition-med);
+    }
+
+    .event-card:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(212, 149, 42, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .event-card__meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .event-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .event-badge--time {
+      background: rgba(212, 149, 42, 0.2);
+      color: var(--color-latte);
+      border: 1px solid rgba(212, 149, 42, 0.25);
+    }
+
+    .event-badge--seats {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(247, 237, 216, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .event-badge--reviews {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(247, 237, 216, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .event-card__name {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 8px;
+    }
+
+    .event-card__members {
+      font-size: 0.8rem;
+      color: rgba(247, 237, 216, 0.55);
+      margin-bottom: 18px;
+    }
+
+    .event-card__members strong {
+      color: var(--color-latte);
+    }
+
+    .event-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .event-card__avatars {
+      display: flex;
+    }
+
+    .event-card__avatars span {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--color-roast);
+      border: 2px solid var(--color-espresso);
+      margin-left: -8px;
+      font-size: 0.6rem;
+      color: var(--color-latte);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Replace with actual avatar images */
+    }
+
+    .event-card__avatars span:first-child {
+      margin-left: 0;
+    }
+
+    /* testimonial cards are sized dynamically by JS carousel */
+    .testimonial {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-md);
+      padding: clamp(14px, 2vw, 20px);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: background var(--transition-med);
+    }
+
+    .testimonial:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .testimonial__avatar {
+      /* Replace with actual user avatar image */
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-roast);
+      border: 2px solid rgba(212, 149, 42, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--color-latte);
+    }
+
+    .testimonial__name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-white);
+      margin-bottom: 3px;
+    }
+
+    .testimonial__note {
+      font-size: 0.75rem;
+      color: rgba(247, 237, 216, 0.5);
+      line-height: 1.5;
+    }
+
+    /* community cards sized dynamically by JS carousel */
+
+    /* ============================================================
+       NEWSLETTER SECTION
+    ============================================================ */
+    .newsletter {
+      position: relative;
+      overflow: hidden;
+      padding: var(--section-pad);
+      margin: 0 clamp(12px, 3vw, 32px) clamp(32px, 5vw, 60px);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #7B3F00 0%, #2C1503 100%);
+
+    }
+
+    /* Coffee beans background texture */
+    .newsletter::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      /* =====================================================
+         REPLACE: Replace with coffee beans texture/photo.
+         style with background-image and blend mode overlay.
+         e.g.: background-image: url('coffee-beans.jpg');
+               background-size: cover; opacity: 0.35;
+      ===================================================== */
+      background:
+        radial-gradient(ellipse at 80% 50%, rgba(212, 149, 42, 0.15), transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(255, 160, 50, 0.08), transparent 50%);
+      pointer-events: none;
+    }
+
+    .newsletter__inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 6vw, 80px);
+      align-items: center;
+      max-width: var(--max-width);
+      margin-inline: auto;
+    }
+
+    .newsletter__text .section-label {
+      color: var(--color-latte);
+    }
+
+    .newsletter__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--color-white);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .newsletter__subtitle {
+      font-size: clamp(0.85rem, 1.4vw, 0.95rem);
+      color: rgba(247, 237, 216, 0.65);
+      max-width: 380px;
+    }
+
+    .newsletter__tagline {
+      margin-top: 20px;
+      font-family: var(--font-italic);
+      font-style: italic;
+      font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+      color: var(--color-latte);
+      opacity: 0.8;
+    }
+
+    .newsletter__form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .newsletter__input-wrap {
+      position: relative;
+    }
+
+    .newsletter__input {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--color-white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .newsletter__input::placeholder {
+      color: rgba(247, 237, 216, 0.4);
+    }
+
+    .newsletter__input:focus {
+      border-color: rgba(212, 149, 42, 0.6);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .newsletter__fine {
+      font-size: 0.75rem;
+      color: rgba(247, 237, 216, 0.35);
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .newsletter__inner {
+        grid-template-columns: 1fr;
+      }
+
+      .newsletter__subtitle {
+        max-width: 100%;
+      }
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--color-espresso);
+      padding: clamp(40px, 6vw, 64px) clamp(16px, 5vw, 48px) clamp(20px, 4vw, 32px);
+    }
+
+    .footer__inner {
+      max-width: var(--max-width);
+      margin-inline: auto;
+    }
+
+    .footer__top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: clamp(24px, 4vw, 52px);
+      padding-bottom: clamp(28px, 4vw, 48px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: clamp(20px, 3vw, 32px);
+    }
+
+    .footer__brand-logo {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--color-white);
+      margin-bottom: 12px;
+    }
+
+    .footer__brand-desc {
+      font-size: 0.83rem;
+      color: rgba(247, 237, 216, 0.45);
+      line-height: 1.7;
+      max-width: 240px;
+      margin-bottom: 20px;
+    }
+
+    .footer__socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer__social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(247, 237, 216, 0.6);
+      font-size: 0.8rem;
+      transition: background var(--transition-fast), color var(--transition-fast);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .footer__social-btn:hover {
+      background: var(--color-amber);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .footer__col-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-latte);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer__links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer__links a {
+      font-size: 0.83rem;
+      color: rgba(247, 237, 216, 0.45);
+      transition: color var(--transition-fast);
+    }
+
+    .footer__links a:hover {
+      color: var(--color-latte);
+    }
+
+    .footer__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer__copy {
+      font-size: 0.78rem;
+      color: rgba(247, 237, 216, 0.3);
+    }
+
+    .footer__legal {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer__legal a {
+      font-size: 0.78rem;
+      color: rgba(247, 237, 216, 0.3);
+      transition: color var(--transition-fast);
+    }
+
+    .footer__legal a:hover {
+      color: var(--color-latte);
+    }
+
+    @media (max-width: 900px) {
+      .footer__top {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .footer__top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============================================================
+       SCROLL ANIMATIONS — Fade up on enter
+    ============================================================ */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delay for grid children */
+    .fade-up:nth-child(2) {
+      transition-delay: 0.1s;
+    }
+
+    .fade-up:nth-child(3) {
+      transition-delay: 0.2s;
+    }
+
+    .fade-up:nth-child(4) {
+      transition-delay: 0.3s;
+    }
+
+    /* ============================================================
+       SCROLLBAR STYLING
+    ============================================================ */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--color-oat);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-latte);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-amber);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar" role="banner">
+
+    <div class="navbar__pill">
+
+      <!-- Logo -->
+      <a href="#" class="navbar__logo" aria-label="Grindhouse Café home">
+        <div class="navbar__logo-icon">
+          <!-- Insert SVG coffee cup icon here -->
+          <span>☕</span>
+        </div>
+        Grindhouse <em style="font-style:italic; font-weight:400; font-family: var(--font-italic);">café</em>
+      </a>
+
+      <!-- Nav links — always visible, wraps on small screens -->
+      <nav class="navbar__nav" aria-label="Main navigation">
+        <a href="#hero" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#community">Community</a>
+        <a href="#newsletter">Contact</a>
+      </nav>
+
+      <!-- CTA -->
+      <div class="navbar__cta">
+        <a href="#newsletter" class="btn btn-primary" style="font-size:0.85rem; padding:10px 22px;">Sign Up</a>
+      </div>
+
+      <!-- Hamburger — visible only on mobile (<768px) -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"
+        aria-controls="mobileDrawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- Mobile drawer — slides down on hamburger click -->
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <a href="#hero" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#community">Community</a>
+    <a href="#newsletter">Contact</a>
+    <div class="mobile-drawer__cta">
+      <a href="#newsletter" class="btn btn-primary" style="width:100%; justify-content:center;">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- Dimmed backdrop when drawer is open -->
+  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section class="hero" id="hero" aria-label="Hero">
+
+    <div class="hero__media">
+      <!-- REPLACE: Full-bleed background — coffee table flatlay or café interior -->
+      <div class="hero__bg-placeholder"></div>
+
+      <!-- Decorative ring overlays -->
+      <div class="hero__ring hero__ring--1" aria-hidden="true"></div>
+      <div class="hero__ring hero__ring--2" aria-hidden="true"></div>
+      <div class="hero__ring hero__ring--3" aria-hidden="true"></div>
+
+      <!-- REPLACE: Hero product image (french press + coffee cup) -->
+      <!-- <div class="hero__img-placeholder" aria-hidden="true">
+        Insert hero product PNG here —<br>french press + coffee cup setup -->
+      <!-- ↑ Insert coffee setup image
+      </div> -->
+
+      <!-- Headline overlay on top of hero image -->
+      <div class="hero__text-overlay">
+        <p class="hero__eyebrow">Brewed for the Bold.</p>
+        <h1 class="hero__title">Welcome to<br><em>Grindhouse</em><br>Café</h1>
+        <div class="hero__cta-group">
+          <a href="#menu" class="btn btn-primary">
+            Book Your Spot
+            <!-- Insert calendar icon SVG here -->
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div><!-- /hero__media -->
+
+    <!-- Stat pill below hero image -->
+    <div class="hero__content" style="padding-top: 24px;">
+      <div class="hero__stats" role="img" aria-label="Over 100 returning customers">
+        <div class="hero__stats-avatars" aria-hidden="true">
+          <!-- Replace each span with <img> avatar -->
+          <span>A</span>
+          <span>B</span>
+          <span>C</span>
+          <span>+</span>
+        </div>
+        <div class="hero__stats-text">
+          <strong>Over 100+</strong>
+          Returning customers
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       FEATURE CARDS
+  ============================================================ -->
+  <section class="features" aria-label="Key features">
+    <div class="container">
+      <div class="features__grid">
+
+        <div class="feature-card fade-up">
+          <div class="feature-card__icon">
+            <!-- Insert WiFi/brain SVG icon -->
+            🧠
+          </div>
+          <div class="feature-card__content">
+            <h3 class="feature-card__title">A Space to Think</h3>
+            <p class="feature-card__desc">Not just Wi-Fi and coffee — we offer mental room to roam.</p>
+          </div>
+        </div>
+
+        <div class="feature-card fade-up">
+          <div class="feature-card__icon">
+            <!-- Insert coffee cup SVG icon -->
+            ☕
+          </div>
+          <div class="feature-card__content">
+            <h3 class="feature-card__title">Courage by the Cup</h3>
+            <p class="feature-card__desc">Fuel for the mind, not just the body. Every brew is intentional.</p>
+          </div>
+        </div>
+
+        <div class="feature-card fade-up">
+          <div class="feature-card__icon">
+            <!-- Insert network/people SVG icon -->
+            🤝
+          </div>
+          <div class="feature-card__content">
+            <h3 class="feature-card__title">A Creative Network</h3>
+            <p class="feature-card__desc">Where strangers become collaborators over a shared table.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT SECTION
+  ============================================================ -->
+  <section class="about" id="about" aria-label="About the vibe">
+    <div class="about__inner">
+
+      <!-- Text column -->
+      <div class="about__text fade-up">
+        <p class="section-label">Cozy Chaos, Curated for Creatives</p>
+        <h2 class="section-title">About the Vibe</h2>
+        <p class="about__body">
+          Grindhouse isn't your regular café. It's a refuge of raw ideas, where steam curls like
+          thoughts and typewriters clack in rhythm with ambition. The lighting is moody, the walls
+          whisper with stories, and the tables are often shared by thinkers, writers, coders, and
+          wanderers. Here, imperfection is art — and every brew comes with a side of boldness.
+        </p>
+        <div class="about__badges">
+          <span class="about__badge">☁️ Free WiFi</span>
+          <span class="about__badge">🎙 Open Mics</span>
+          <span class="about__badge">🖥 Cowork Desks</span>
+          <span class="about__badge">📚 Lending Library</span>
+        </div>
+      </div>
+
+      <!-- Image column -->
+      <div class="about__image-wrap fade-up">
+        <!-- REPLACE: Insert barista/café interior photo here -->
+        <div class="about__image" role="img" aria-label="Barista preparing coffee"
+          style="background-image: url(https://cdn.prod.website-files.com/67bdfd7ed46e178f2d23b4d6/68111e814046e95da20be292_what_is_a_barista.webp); background-size: cover; background-position: center;">
+          <!-- <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo8ZZJZMb-n-ny7zDUF4VIeoNXkOV2TLYHZA&s" alt=""> -->
+        </div>
+
+        <!-- Floating stat badge -->
+        <div class="about__image-badge">
+          <div class="about__image-badge-icon">
+            <!-- Insert star/award SVG icon -->
+            ⭐
+          </div>
+          <div class="about__image-badge-text">
+            <strong>4.9 / 5.0</strong>
+            <span>Average rating · 200+ reviews</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       MENU / PRODUCTS SECTION
+  ============================================================ -->
+  <section class="menu" id="menu" aria-label="Menu highlights">
+    <div class="menu__header fade-up">
+      <p class="section-label">Not Just Drinks — These Are Liquid Chapters</p>
+      <h2 class="section-title">What Fuels the Bold</h2>
+    </div>
+
+    <!-- ── MENU CAROUSEL ── -->
+    <div class="carousel-wrapper" id="menuCarousel" aria-label="Menu items carousel">
+
+      <div class="carousel-track-outer">
+        <div class="carousel-track" id="menuTrack">
+
+          <!-- Card 1 -->
+          <article class="menu-card">
+            <div class="menu-card__media">
+              <!-- REPLACE: Insert espresso product image -->
+              <div class="menu-card__img" role="img" aria-label="The Espresso Manifesto">
+                <img src="https://www.sharmispassions.com/wp-content/uploads/2012/07/espresso-coffee-recipe022.jpg"
+                  alt="">
+              </div>
+              <span class="menu-card__tag">Signature</span>
+            </div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__name">The Espresso Manifesto</h3>
+              <p class="menu-card__desc">A double shot crafted for your blank page moments. Intense. Pure. Unapologetic.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">₹220</span>
+                <button class="menu-card__btn" aria-label="Add Espresso Manifesto to order">+</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="menu-card">
+            <div class="menu-card__media">
+              <!-- REPLACE: Insert latte product image -->
+              <div class="menu-card__img menu-card__img--2" role="img" aria-label="Velvet Chaos Latte">
+                <img
+                  src="https://cornercoffeestore.com/wp-content/uploads/2021/08/red-velvet-latte-close-up_CWIS_Shutterstock.jpg"
+                  alt="">
+              </div>
+              <span class="menu-card__tag">Bestseller</span>
+            </div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__name">Velvet Chaos Latte</h3>
+              <p class="menu-card__desc">Creamy espresso layered with spiced oat milk, cinnamon dust, and a hint of
+                rebellion.</p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">₹280</span>
+                <button class="menu-card__btn" aria-label="Add Velvet Chaos Latte to order">+</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="menu-card">
+            <div class="menu-card__media">
+              <!-- REPLACE: Insert cold brew product image -->
+              <div class="menu-card__img menu-card__img--3" role="img" aria-label="Dark Matter Cold Brew">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbRoL7EpuTg2xmu-dV9-alYMnk2GIT-J2XgQ&s"
+                  alt="">
+              </div>
+              <span class="menu-card__tag">Cold Brew</span>
+            </div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__name">Dark Matter Cold Brew</h3>
+              <p class="menu-card__desc">Slow-steeped for 18 hours. Dense, smooth, and deceptively quiet — like all good
+                ideas.</p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">₹260</span>
+                <button class="menu-card__btn" aria-label="Add Dark Matter Cold Brew to order">+</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 — bonus slide to make carousel meaningful -->
+          <article class="menu-card">
+            <div class="menu-card__media">
+              <!-- REPLACE: Insert fourth drink image -->
+              <div class="menu-card__img" style="background: linear-gradient(160deg, #8B4513 0%, #2C1503 100%);"
+                role="img" aria-label="The Midnight Pour">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRROfGQ15P5gYWgOaz_xQR1CZMa4T8HGMx2Hw&s"
+                  alt="">
+              </div>
+              <span class="menu-card__tag">Seasonal</span>
+            </div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__name">The Midnight Pour</h3>
+              <p class="menu-card__desc">Black sesame cold brew blended with date syrup and a whisper of cardamom.</p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">₹300</span>
+                <button class="menu-card__btn" aria-label="Add The Midnight Pour to order">+</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5 — bonus slide -->
+          <article class="menu-card">
+            <div class="menu-card__media">
+              <!-- REPLACE: Insert fifth drink image -->
+              <div class="menu-card__img menu-card__img--2"
+                style="background: linear-gradient(160deg, #A0522D 0%, #3D1B00 100%);" role="img"
+                aria-label="Fog & Honey Cortado">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnMrreCSfHk9kctjaVuwQRIfFf6edMXeRiGg&s"
+                  alt="">
+              </div>
+              <span class="menu-card__tag">New</span>
+            </div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__name">Fog & Honey Cortado</h3>
+              <p class="menu-card__desc">Equal parts espresso and steamed milk kissed with raw wildflower honey.</p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">₹240</span>
+                <button class="menu-card__btn" aria-label="Add Fog & Honey Cortado to order">+</button>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /menuTrack -->
+      </div><!-- /carousel-track-outer -->
+
+      <button class="carousel-btn carousel-btn--prev" id="menuPrev" aria-label="Previous menu item">&#8592;</button>
+      <button class="carousel-btn carousel-btn--next" id="menuNext" aria-label="Next menu item">&#8594;</button>
+      <div class="carousel-dots" id="menuDots" role="tablist" aria-label="Menu carousel position"></div>
+
+    </div><!-- /menuCarousel -->
+  </section>
+
+
+  <!-- ============================================================
+       COMMUNITY SECTION
+  ============================================================ -->
+  <section class="community" id="community" aria-label="The community">
+    <div class="community__header fade-up">
+      <p class="section-label">Meet the Grindhouse Circle</p>
+      <h2 class="section-title">The Community</h2>
+    </div>
+
+    <!-- ── EVENTS CAROUSEL ── -->
+    <div class="carousel-wrapper" id="eventsCarousel" style="padding-bottom: 8px;">
+
+      <div class="carousel-track-outer">
+        <div class="carousel-track" id="eventsTrack">
+
+          <article class="event-card">
+            <div class="event-card__meta">
+              <span class="event-badge event-badge--time">🕒 Daily · 9:00 AM</span>
+              <span class="event-badge event-badge--seats">👥 30+ Reservations</span>
+              <span class="event-badge event-badge--reviews">⭐ 50+ Reviews</span>
+            </div>
+            <h3 class="event-card__name">Velvet Chaos Latte Circle</h3>
+            <p class="event-card__members">Over <strong>30+ Members</strong> sipping and shipping</p>
+            <div class="event-card__footer">
+              <div class="event-card__avatars" aria-hidden="true">
+                <span>A</span><span>B</span><span>C</span><span>+</span>
+              </div>
+              <a href="#newsletter" class="btn btn-amber" style="font-size:0.78rem; padding:8px 18px;">Join the
+                Circle</a>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-card__meta">
+              <span class="event-badge event-badge--time">🕔 Tuesdays · 5 PM</span>
+              <span class="event-badge event-badge--seats">👥 47+ Reservations</span>
+              <span class="event-badge event-badge--reviews">⭐ 100+ Reviews</span>
+            </div>
+            <h3 class="event-card__name">Silent Writing Evenings</h3>
+            <p class="event-card__members">Over <strong>59+ Members</strong> writing in the dark</p>
+            <div class="event-card__footer">
+              <div class="event-card__avatars" aria-hidden="true">
+                <span>C</span><span>D</span><span>E</span><span>+</span>
+              </div>
+              <a href="#newsletter" class="btn btn-amber" style="font-size:0.78rem; padding:8px 18px;">Join the
+                Circle</a>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-card__meta">
+              <span class="event-badge event-badge--time">🕒 Daily · 9:00 AM</span>
+              <span class="event-badge event-badge--seats">👥 20+ Reservations</span>
+              <span class="event-badge event-badge--reviews">⭐ 38+ Reviews</span>
+            </div>
+            <h3 class="event-card__name">The Founder's Brew Table</h3>
+            <p class="event-card__members">Over <strong>30+ Members</strong> building from zero</p>
+            <div class="event-card__footer">
+              <div class="event-card__avatars" aria-hidden="true">
+                <span>F</span><span>G</span><span>H</span><span>+</span>
+              </div>
+              <a href="#newsletter" class="btn btn-amber" style="font-size:0.78rem; padding:8px 18px;">Join the
+                Circle</a>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-card__meta">
+              <span class="event-badge event-badge--time">🎙 Fridays · 7 PM</span>
+              <span class="event-badge event-badge--seats">👥 25+ Reservations</span>
+              <span class="event-badge event-badge--reviews">⭐ 60+ Reviews</span>
+            </div>
+            <h3 class="event-card__name">Open Mic & Open Minds</h3>
+            <p class="event-card__members">Over <strong>40+ Members</strong> taking the stage</p>
+            <div class="event-card__footer">
+              <div class="event-card__avatars" aria-hidden="true">
+                <span>X</span><span>Y</span><span>Z</span><span>+</span>
+              </div>
+              <a href="#newsletter" class="btn btn-amber" style="font-size:0.78rem; padding:8px 18px;">Join the
+                Circle</a>
+            </div>
+          </article>
+
+        </div><!-- /eventsTrack -->
+      </div>
+
+      <button class="carousel-btn carousel-btn--prev" id="eventsPrev" aria-label="Previous event">&#8592;</button>
+      <button class="carousel-btn carousel-btn--next" id="eventsNext" aria-label="Next event">&#8594;</button>
+      <div class="carousel-dots" id="eventsDots" role="tablist" aria-label="Events carousel position"></div>
+
+    </div><!-- /eventsCarousel -->
+
+    <!-- Sub-heading for testimonials row -->
+    <div class="community__sub-label">
+      <p>— People who live here</p>
+    </div>
+
+    <!-- ── TESTIMONIALS CAROUSEL ── -->
+    <div class="carousel-wrapper" id="testiCarousel">
+
+      <div class="carousel-track-outer">
+        <div class="carousel-track" id="testiTrack">
+
+          <div class="testimonial">
+            <!-- Replace div with <img src="avatar.jpg"> -->
+            <div class="testimonial__avatar">CW</div>
+            <div>
+              <p class="testimonial__name">Chris Williams</p>
+              <p class="testimonial__note">Poet. Sits by the window. Published his first chapbook here.</p>
+            </div>
+          </div>
+
+          <div class="testimonial">
+            <div class="testimonial__avatar">TJ</div>
+            <div>
+              <p class="testimonial__name">Tega Janice</p>
+              <p class="testimonial__note">Illustrator, always sketching. Started a startup from the long table.</p>
+            </div>
+          </div>
+
+          <div class="testimonial">
+            <div class="testimonial__avatar">TB</div>
+            <div>
+              <p class="testimonial__name">Tony Brown</p>
+              <p class="testimonial__note">Writer. Claims the corner booth. Every chapter starts here.</p>
+            </div>
+          </div>
+
+          <div class="testimonial">
+            <div class="testimonial__avatar">LR</div>
+            <div>
+              <p class="testimonial__name">Lucy Row</p>
+              <p class="testimonial__note">Front-end dev. Closed her first freelance contract over a cold brew.</p>
+            </div>
+          </div>
+
+          <div class="testimonial">
+            <div class="testimonial__avatar">MK</div>
+            <div>
+              <p class="testimonial__name">Maya Kapoor</p>
+              <p class="testimonial__note">Designer. The espresso here fuels every wireframe she makes.</p>
+            </div>
+          </div>
+
+          <div class="testimonial">
+            <div class="testimonial__avatar">AS</div>
+            <div>
+              <p class="testimonial__name">Arjun Singh</p>
+              <p class="testimonial__note">Startup founder. Closed his first deal from the corner booth.</p>
+            </div>
+          </div>
+
+        </div><!-- /testiTrack -->
+      </div><!-- /carousel-track-outer -->
+
+      <button class="carousel-btn carousel-btn--prev" id="testiPrev" aria-label="Previous testimonial">&#8592;</button>
+      <button class="carousel-btn carousel-btn--next" id="testiNext" aria-label="Next testimonial">&#8594;</button>
+      <div class="carousel-dots" id="testiDots" role="tablist" aria-label="Testimonials carousel position"></div>
+
+    </div><!-- /testiCarousel -->
+
+  </section><!-- /community -->
+
+
+  <!-- ============================================================
+       NEWSLETTER SECTION
+  ============================================================ -->
+  <section class="newsletter" id="newsletter" aria-label="Newsletter signup">
+    <div class="newsletter__inner">
+
+      <!-- Left: copy -->
+      <div class="newsletter__text fade-up">
+        <p class="section-label">Stay in the Loop</p>
+        <h2 class="newsletter__title">Signup for our Newsletter</h2>
+        <p class="newsletter__subtitle">Be the first to know about events, collabs, and creative sparks.</p>
+        <p class="newsletter__tagline">stay plugged in, no spam, just soul.</p>
+      </div>
+
+      <!-- Right: form -->
+      <div class="fade-up">
+        <form class="newsletter__form" onsubmit="handleNewsletterSubmit(event)" novalidate>
+          <div class="newsletter__input-wrap">
+            <label for="email" class="sr-only">Your email address</label>
+            <input type="email" id="email" class="newsletter__input" placeholder="Enter your email here" required
+              autocomplete="email" />
+          </div>
+          <button type="submit" class="btn btn-amber" style="width: fit-content;">
+            Stay in the Loop →
+          </button>
+          <p class="newsletter__fine">No spam, ever. Unsubscribe anytime.</p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer role="contentinfo">
+    <div class="footer__inner">
+
+      <div class="footer__top">
+
+        <!-- Brand column -->
+        <div>
+          <p class="footer__brand-logo">Grindhouse Café</p>
+          <p class="footer__brand-desc">
+            A refuge for thinkers, builders, and the wonderfully unfinished.
+            Brewed with intention, served with soul.
+          </p>
+          <div class="footer__socials">
+            <!-- Insert SVG social icons inside each anchor -->
+            <a href="#" class="footer__social-btn" aria-label="Instagram">IG</a>
+            <a href="#" class="footer__social-btn" aria-label="Twitter/X">X</a>
+            <a href="#" class="footer__social-btn" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <!-- Pages column -->
+        <div>
+          <p class="footer__col-title">Pages</p>
+          <ul class="footer__links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#community">Community</a></li>
+          </ul>
+        </div>
+
+        <!-- Visit column -->
+        <div>
+          <p class="footer__col-title">Visit</p>
+          <ul class="footer__links">
+            <li><a href="#hero">Book a Table</a></li>
+            <li><a href="#community">Events</a></li>
+            <li><a href="#community">Cowork Space</a></li>
+            <li><a href="#newsletter">Membership</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact column -->
+        <div>
+          <p class="footer__col-title">Contact</p>
+          <ul class="footer__links">
+            <li><a href="mailto:hello@grindhouse.cafe">hello@grindhouse.cafe</a></li>
+            <li><a href="tel:+911234567890">+91 12345 67890</a></li>
+            <li><a href="#">Hazratganj, Lucknow</a></li>
+            <li><a href="#">Open daily 8 AM – 10 PM</a></li>
+          </ul>
+        </div>
+
+      </div><!-- /footer__top -->
+
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2025 Grindhouse Café. Brewed with boldness.</p>
+        <div class="footer__legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT — Navbar scroll, hamburger, scroll animations
+  ============================================================ -->
+  <script>
+    // ── Navbar scroll state ──────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // ── Hamburger / drawer toggle ────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+
+    function openDrawer() {
+      mobileDrawer.classList.add('open');
+      drawerOverlay.classList.add('open');
+      hamburger.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden'; // prevent scroll behind
+    }
+
+    function closeDrawer() {
+      mobileDrawer.classList.remove('open');
+      drawerOverlay.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      mobileDrawer.classList.contains('open') ? closeDrawer() : openDrawer();
+    });
+
+    // Close on overlay click
+    drawerOverlay.addEventListener('click', closeDrawer);
+
+    // Close on any drawer link click + smooth scroll
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    // ── Active link highlight on scroll (pill + drawer) ──────
+    const sections = ['hero', 'about', 'menu', 'community', 'newsletter'];
+    const allNavLinks = document.querySelectorAll('.navbar__nav a, .mobile-drawer a[href^="#"]');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          allNavLinks.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) sectionObserver.observe(el);
+    });
+
+    // ── Scroll-triggered fade-up animations ──
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    fadeEls.forEach(el => fadeObserver.observe(el));
+
+    // ── Newsletter form handler ──
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const input = e.target.querySelector('input[type="email"]');
+      const btn = e.target.querySelector('button[type="submit"]');
+      if (!input.value) return;
+      btn.textContent = "✓ You're in!";
+      btn.style.background = '#2C7A45';
+      input.value = '';
+      input.placeholder = 'Thanks! Watch your inbox.';
+      setTimeout(() => {
+        btn.textContent = 'Stay in the Loop →';
+        btn.style.background = '';
+        input.placeholder = 'Enter your email here';
+      }, 4000);
+    }
+
+    /* ============================================================
+       CAROUSEL ENGINE
+       Generic, reusable. Handles:
+         - multi-slide visible count (responsive)
+         - smooth CSS-transform sliding
+         - prev/next buttons with disabled states
+         - dot indicators (active pill grows)
+         - touch swipe + mouse drag
+         - keyboard arrow support
+         - resize recalculation
+    ============================================================ */
+    function createCarousel({ trackId, prevId, nextId, dotsId, getVisible }) {
+      const track = document.getElementById(trackId);
+      const prevBtn = document.getElementById(prevId);
+      const nextBtn = document.getElementById(nextId);
+      const dotsWrap = document.getElementById(dotsId);
+      if (!track || !prevBtn || !nextBtn || !dotsWrap) return;
+
+      const slides = Array.from(track.children);
+      const GAP = 20; // px — must match CSS gap on .carousel-track
+      let current = 0;
+
+      // ── Responsive visible count ──────────────────────────────
+      function visibleCount() {
+        return getVisible ? getVisible() : 3;
+      }
+
+      // ── How many scroll positions exist ──────────────────────
+      function totalPositions() {
+        return Math.max(1, slides.length - visibleCount() + 1);
+      }
+
+      // ── Set each slide's flex-basis ───────────────────────────
+      function sizeSlides() {
+        const v = visibleCount();
+        slides.forEach(s => {
+          s.style.flex = `0 0 calc((100% - ${(v - 1) * GAP}px) / ${v})`;
+          s.style.minWidth = '0';
+        });
+      }
+
+      // ── Translate track to position `index` ──────────────────
+      function goTo(index, animate = true) {
+        const total = totalPositions();
+        current = Math.max(0, Math.min(index, total - 1));
+
+        if (!animate) track.style.transition = 'none';
+        const slideW = slides[0].getBoundingClientRect().width;
+        track.style.transform = `translateX(${-(current * (slideW + GAP))}px)`;
+        if (!animate) {
+          // force reflow then restore transition
+          track.getBoundingClientRect();
+          track.style.transition = '';
+        }
+
+        // Dots
+        dotsWrap.querySelectorAll('.carousel-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === current);
+          d.setAttribute('aria-selected', i === current);
+        });
+
+        // Buttons
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current >= total - 1;
+      }
+
+      // ── Build dot indicators ──────────────────────────────────
+      function buildDots() {
+        dotsWrap.innerHTML = '';
+        for (let i = 0; i < totalPositions(); i++) {
+          const dot = document.createElement('button');
+          dot.className = 'carousel-dot' + (i === current ? ' active' : '');
+          dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-selected', i === current);
+          dot.addEventListener('click', () => goTo(i));
+          dotsWrap.appendChild(dot);
+        }
+      }
+
+      // ── Full init / reinit on resize ─────────────────────────
+      function init() {
+        // Clamp current to new total so it doesn't go out of range
+        current = Math.min(current, totalPositions() - 1);
+        sizeSlides();
+        buildDots();
+        goTo(current, false);
+      }
+
+      // ── Button events ─────────────────────────────────────────
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+
+      // ── Keyboard navigation ───────────────────────────────────
+      [prevBtn, nextBtn].forEach(btn => {
+        btn.addEventListener('keydown', e => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); }
+        });
+      });
+
+      // ── Touch swipe ───────────────────────────────────────────
+      let touchStartX = 0, touchStartY = 0;
+
+      track.addEventListener('touchstart', e => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      track.addEventListener('touchend', e => {
+        const dx = touchStartX - e.changedTouches[0].clientX;
+        const dy = Math.abs(touchStartY - e.changedTouches[0].clientY);
+        // Only act on horizontal swipe (ignore vertical scrolling)
+        if (Math.abs(dx) > 50 && Math.abs(dx) > dy) {
+          goTo(dx > 0 ? current + 1 : current - 1);
+        }
+      }, { passive: true });
+
+      // ── Mouse drag ────────────────────────────────────────────
+      let mouseStartX = 0, isDragging = false;
+
+      track.addEventListener('mousedown', e => {
+        mouseStartX = e.clientX;
+        isDragging = true;
+        track.classList.add('is-dragging');
+      });
+
+      document.addEventListener('mousemove', e => {
+        if (!isDragging) return;
+        // Live visual feedback during drag
+        const slideW = slides[0].getBoundingClientRect().width;
+        const base = -(current * (slideW + GAP));
+        const delta = e.clientX - mouseStartX;
+        track.style.transition = 'none';
+        track.style.transform = `translateX(${base + delta}px)`;
+      });
+
+      document.addEventListener('mouseup', e => {
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('is-dragging');
+        track.style.transition = '';
+        const dx = mouseStartX - e.clientX;
+        if (Math.abs(dx) > 60) {
+          goTo(dx > 0 ? current + 1 : current - 1);
+        } else {
+          goTo(current); // snap back
+        }
+      });
+
+      // Prevent ghost image on drag
+      track.addEventListener('dragstart', e => e.preventDefault());
+
+      // ── Resize ────────────────────────────────────────────────
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(init, 120);
+      });
+
+      // ── Initial call ──────────────────────────────────────────
+      init();
+    }
+
+    /* ─── Initialise all three carousels ─────────────────────── */
+
+    // Menu: 3 visible ≥1024px · 2 visible ≥640px · 1.2 on mobile (peek)
+    createCarousel({
+      trackId: 'menuTrack',
+      prevId: 'menuPrev',
+      nextId: 'menuNext',
+      dotsId: 'menuDots',
+      getVisible: () => window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1
+    });
+
+    // Events: 3 visible ≥1024px · 2 on tablet · 1 on mobile
+    createCarousel({
+      trackId: 'eventsTrack',
+      prevId: 'eventsPrev',
+      nextId: 'eventsNext',
+      dotsId: 'eventsDots',
+      getVisible: () => window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1
+    });
+
+    // Testimonials: 4 visible ≥1200px · 3 ≥900px · 2 ≥560px · 1 mobile
+    createCarousel({
+      trackId: 'testiTrack',
+      prevId: 'testiPrev',
+      nextId: 'testiNext',
+      dotsId: 'testiDots',
+      getVisible: () => window.innerWidth >= 1200 ? 4 : window.innerWidth >= 900 ? 3 : window.innerWidth >= 560 ? 2 : 1
+    });
+
+  </script>
+
+</body>
+
+</html>
