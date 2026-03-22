@@ -2340,21 +2340,77 @@
     fadeEls.forEach(el => fadeObserver.observe(el));
 
     // ── Newsletter form handler ──
-    function handleNewsletterSubmit(e) {
-      e.preventDefault();
-      const input = e.target.querySelector('input[type="email"]');
-      const btn = e.target.querySelector('button[type="submit"]');
-      if (!input.value) return;
-      btn.textContent = "✓ You're in!";
-      btn.style.background = '#2C7A45';
-      input.value = '';
-      input.placeholder = 'Thanks! Watch your inbox.';
-      setTimeout(() => {
-        btn.textContent = 'Stay in the Loop →';
-        btn.style.background = '';
-        input.placeholder = 'Enter your email here';
-      }, 4000);
-    }
+    // function handleNewsletterSubmit(e) {
+    //   e.preventDefault();
+    //   const input = e.target.querySelector('input[type="email"]');
+    //   const btn = e.target.querySelector('button[type="submit"]');
+    //   if (!input.value) return;
+    //   btn.textContent = "✓ You're in!";
+    //   btn.style.background = '#2C7A45';
+    //   input.value = '';
+    //   input.placeholder = 'Thanks! Watch your inbox.';
+    //   setTimeout(() => {
+    //     btn.textContent = 'Stay in the Loop →';
+    //     btn.style.background = '';
+    //     input.placeholder = 'Enter your email here';
+    //   }, 4000);
+    // }
+     function handleNewsletterSubmit(e) {
+  e.preventDefault();
+
+  const input = e.target.querySelector('input[type="email"]');
+  const btn   = e.target.querySelector('button[type="submit"]');
+  const email = input.value.trim();
+
+  // Basic email check
+  if (!email || !email.includes('@')) {
+    input.style.borderColor = 'red';
+    input.placeholder = 'Please enter a valid email';
+    return;
+  }
+
+  // Reset border
+  input.style.borderColor = '';
+
+  // ↓↓ PASTE YOUR WEB APP URL HERE ↓↓
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzuTMtBPnjfTRNJNQgv3zv6drFh4zQ_sbl7KOQqkqHmjdPieRkV8aS_mHWUM_34OwM/exec';
+
+  // Show loading state
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  fetch(SHEET_URL + '?email=' + encodeURIComponent(email), {
+  method: 'GET',
+  mode: 'no-cors'
+})
+
+  .then(() => {
+    // Success state
+    btn.textContent = "✓ You're in!";
+    btn.style.background = '#2C7A45';
+    input.value = '';
+    input.placeholder = 'Thanks! Watch your inbox. ☕';
+
+    // Reset after 5 seconds
+    setTimeout(() => {
+      btn.textContent = 'Stay in the Loop →';
+      btn.style.background = '';
+      btn.disabled = false;
+      input.placeholder = 'Enter your email here';
+    }, 5000);
+  })
+  .catch(() => {
+    // Error state
+    btn.textContent = 'Something went wrong — try again';
+    btn.style.background = '#8B0000';
+    btn.disabled = false;
+
+    setTimeout(() => {
+      btn.textContent = 'Stay in the Loop →';
+      btn.style.background = '';
+    }, 4000);
+  });
+}
 
     /* ============================================================
        CAROUSEL ENGINE
